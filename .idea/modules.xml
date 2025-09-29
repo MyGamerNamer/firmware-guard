@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/firmware-guard.iml" filepath="$PROJECT_DIR$/firmware-guard.iml" />
+      <module fileurl="file://$PROJECT_DIR$/servr/server.iml" filepath="$PROJECT_DIR$/servr/server.iml" />
     </modules>
   </component>
 </project>
