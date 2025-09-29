@@ -79,4 +79,12 @@ async def export_report():
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    import asyncio
+    
+    # Use asyncio.run to avoid debugger compatibility issues with Python 3.13
+    async def main():
+        config = uvicorn.Config(app, host="127.0.0.1", port=8000)
+        server = uvicorn.Server(config)
+        await server.serve()
+    
+    asyncio.run(main())
