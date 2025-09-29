@@ -1,6 +1,35 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { 
+  Container, 
+  Typography, 
+  Paper, 
+  Button, 
+  Table, 
+  TableBody, 
+  TableCell, 
+  TableContainer, 
+  TableHead, 
+  TableRow, 
+  Box, 
+  Chip, 
+  Card, 
+  CardContent, 
+  Grid, 
+  Alert,
+  CircularProgress,
+  AppBar,
+  Toolbar
+} from '@mui/material';
+import { 
+  Search as SearchIcon, 
+  Download as DownloadIcon, 
+  Security as SecurityIcon,
+  Computer as ComputerIcon,
+  Warning as WarningIcon,
+  CheckCircle as CheckCircleIcon
+} from '@mui/icons-material';
 
 export default function Dashboard() {
   const [devices, setDevices] = useState([]);
@@ -61,87 +90,199 @@ export default function Dashboard() {
   }, []);
 
   return (
-    <main className="container mx-auto p-8">
-      <h1 className="text-3xl font-bold mb-8">FWGuard Dashboard</h1>
-      
-      <div className="mb-6 flex gap-4">
-        <button
-          onClick={runDiscovery}
-          disabled={loading}
-          className="bg-blue-500 text-white px-6 py-2 rounded hover:bg-blue-600 disabled:opacity-50"
-        >
-          {loading ? 'Running Discovery...' : 'Run Discovery'}
-        </button>
-        <button
-          onClick={exportReport}
-          disabled={devices.length === 0}
-          className="bg-green-500 text-white px-6 py-2 rounded hover:bg-green-600 disabled:opacity-50"
-        >
-          Export JSON
-        </button>
-      </div>
+    <Box sx={{ minHeight: '100vh', backgroundColor: '#f5f5f5' }}>
+      {/* AppBar Header */}
+      <AppBar position="static" sx={{ backgroundColor: '#1976d2', boxShadow: 3 }}>
+        <Toolbar>
+          <SecurityIcon sx={{ mr: 2 }} />
+          <Typography variant="h5" component="div" sx={{ flexGrow: 1, fontWeight: 'bold' }}>
+            FWGuard Dashboard
+          </Typography>
+          <Chip 
+            icon={<ComputerIcon />}
+            label={`${devices.length} device${devices.length !== 1 ? 's' : ''} found`}
+            color="secondary"
+            variant="outlined"
+            sx={{ color: 'white', borderColor: 'white' }}
+          />
+        </Toolbar>
+      </AppBar>
 
-      {error && (
-        <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
-          Error: {error}
-        </div>
-      )}
+      <Container maxWidth="xl" sx={{ py: 4 }}>
+        <Typography variant="h6" color="textSecondary" sx={{ mb: 4 }}>
+          Local network security scanner & vulnerability detector
+        </Typography>
 
-      <div className="bg-white shadow rounded-lg overflow-hidden">
-        <table className="min-w-full">
-          <thead className="bg-gray-50">
-            <tr>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">IP</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Vendor</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Model</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Firmware</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Risks</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-200">
-            {devices.length === 0 ? (
-              <tr>
-                <td colSpan="5" className="px-6 py-4 text-center text-gray-500">
-                  No devices found. Click "Run Discovery" to scan your network.
-                </td>
-              </tr>
-            ) : (
-              devices.map((device) => (
-                <tr key={device.id} className="hover:bg-gray-50">
-                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                    {device.ip}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    {device.vendor || 'Unknown'}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    {device.model || 'Unknown'}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    {device.firmware || 'Unknown'}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm">
-                    {device.risks.length > 0 ? (
-                      <div className="flex flex-wrap gap-1">
-                        {device.risks.map((risk, idx) => (
-                          <span
-                            key={idx}
-                            className="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800"
-                          >
-                            {risk.note || risk.kind}
-                          </span>
-                        ))}
-                      </div>
-                    ) : (
-                      <span className="text-green-600">No risks detected</span>
-                    )}
-                  </td>
-                </tr>
-              ))
-            )}
-          </tbody>
-        </table>
-      </div>
-    </main>
+        {/* Control Panel */}
+        <Card sx={{ mb: 4, boxShadow: 4 }}>
+          <CardContent>
+            <Typography variant="h6" gutterBottom sx={{ display: 'flex', alignItems: 'center', mb: 3 }}>
+              <SecurityIcon sx={{ mr: 1 }} />
+              Control Panel
+            </Typography>
+            <Grid container spacing={2}>
+              <Grid item xs={12} sm={6} md={4}>
+                <Button
+                  variant="contained"
+                  color="primary"
+                  size="large"
+                  fullWidth
+                  startIcon={loading ? <CircularProgress size={20} color="inherit" /> : <SearchIcon />}
+                  onClick={runDiscovery}
+                  disabled={loading}
+                  sx={{ 
+                    py: 2, 
+                    fontSize: '1rem',
+                    boxShadow: 3,
+                    '&:hover': { boxShadow: 6 }
+                  }}
+                >
+                  {loading ? 'Scanning Network...' : 'Run Discovery Scan'}
+                </Button>
+              </Grid>
+              <Grid item xs={12} sm={6} md={4}>
+                <Button
+                  variant="contained"
+                  color="success"
+                  size="large"
+                  fullWidth
+                  startIcon={<DownloadIcon />}
+                  onClick={exportReport}
+                  disabled={devices.length === 0}
+                  sx={{ 
+                    py: 2, 
+                    fontSize: '1rem',
+                    boxShadow: 3,
+                    '&:hover': { boxShadow: 6 }
+                  }}
+                >
+                  Export Security Report
+                </Button>
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+
+        {/* Error Display */}
+        {error && (
+          <Alert 
+            severity="error" 
+            sx={{ mb: 4 }}
+            icon={<WarningIcon />}
+          >
+            <Typography variant="h6">Error Detected</Typography>
+            {error}
+          </Alert>
+        )}
+
+        {/* Devices Table */}
+        <Card sx={{ boxShadow: 4 }}>
+          <CardContent>
+            <Typography variant="h6" gutterBottom sx={{ display: 'flex', alignItems: 'center', mb: 3 }}>
+              <ComputerIcon sx={{ mr: 1 }} />
+              Network Devices
+            </Typography>
+            <Typography variant="body2" color="textSecondary" sx={{ mb: 3 }}>
+              Comprehensive security analysis of discovered network devices
+            </Typography>
+            
+            <TableContainer component={Paper} sx={{ boxShadow: 2 }}>
+              <Table>
+                <TableHead>
+                  <TableRow sx={{ backgroundColor: '#f5f5f5' }}>
+                    <TableCell sx={{ fontWeight: 'bold' }}>IP Address</TableCell>
+                    <TableCell sx={{ fontWeight: 'bold' }}>Vendor</TableCell>
+                    <TableCell sx={{ fontWeight: 'bold' }}>Device Model</TableCell>
+                    <TableCell sx={{ fontWeight: 'bold' }}>Firmware</TableCell>
+                    <TableCell sx={{ fontWeight: 'bold' }}>Security Status</TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {devices.length === 0 ? (
+                    <TableRow>
+                      <TableCell colSpan={5} align="center" sx={{ py: 8 }}>
+                        <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                          <ComputerIcon sx={{ fontSize: 60, color: 'text.disabled', mb: 2 }} />
+                          <Typography variant="h6" color="textSecondary">
+                            No devices detected
+                          </Typography>
+                          <Typography variant="body2" color="textSecondary">
+                            Click "Run Discovery Scan" to analyze your network
+                          </Typography>
+                        </Box>
+                      </TableCell>
+                    </TableRow>
+                  ) : (
+                    devices.map((device, index) => (
+                      <TableRow 
+                        key={device.id} 
+                        sx={{ 
+                          '&:hover': { backgroundColor: '#f9f9f9' },
+                          backgroundColor: index % 2 === 0 ? 'white' : '#fafafa'
+                        }}
+                      >
+                        <TableCell>
+                          <Typography variant="body2" sx={{ fontFamily: 'monospace', fontWeight: 'bold' }}>
+                            {device.ip}
+                          </Typography>
+                        </TableCell>
+                        <TableCell>
+                          {device.vendor ? (
+                            <Typography variant="body2">{device.vendor}</Typography>
+                          ) : (
+                            <Chip label="Unknown" size="small" variant="outlined" />
+                          )}
+                        </TableCell>
+                        <TableCell>
+                          {device.model ? (
+                            <Typography variant="body2">{device.model}</Typography>
+                          ) : (
+                            <Chip label="Unknown" size="small" variant="outlined" />
+                          )}
+                        </TableCell>
+                        <TableCell>
+                          {device.firmware ? (
+                            <Chip 
+                              label={device.firmware} 
+                              size="small" 
+                              color="info" 
+                              sx={{ fontFamily: 'monospace' }}
+                            />
+                          ) : (
+                            <Chip label="Unknown" size="small" variant="outlined" />
+                          )}
+                        </TableCell>
+                        <TableCell>
+                          {device.risks.length > 0 ? (
+                            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+                              {device.risks.map((risk, idx) => (
+                                <Chip
+                                  key={idx}
+                                  icon={<WarningIcon />}
+                                  label={risk.note || risk.kind}
+                                  color="error"
+                                  size="small"
+                                />
+                              ))}
+                            </Box>
+                          ) : (
+                            <Chip
+                              icon={<CheckCircleIcon />}
+                              label="Secure - No vulnerabilities"
+                              color="success"
+                              size="small"
+                            />
+                          )}
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  )}
+                </TableBody>
+              </Table>
+            </TableContainer>
+          </CardContent>
+        </Card>
+      </Container>
+    </Box>
   );
 }
